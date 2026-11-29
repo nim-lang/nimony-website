@@ -13,21 +13,21 @@ tests excluded.
 
 | | nimony | nativenif | total |
 | --- | --- | --- | --- |
-| Commits since v0.6.2 | 568 | 55 | 623 |
-| Lines added | 85,000 | 22,158 | 107,158 |
-| Lines removed | 18,946 | 10,239 | 29,185 |
+| Commits since v0.6.2 | 610 | 57 | 667 |
+| Lines added | 86,826 | 22,162 | 108,988 |
+| Lines removed | 19,502 | 10,242 | 29,744 |
 | Lines of Nim (non-blank), v0.6.2 | 143k | 66k | 209k |
-| Lines of Nim (non-blank), now | 204k | 76k | 280k |
-| Bug reports closed as fixed | 384 | 2 | **386** |
-| Bug reports still open | 366 | 8 | 374 |
+| Lines of Nim (non-blank), now | 205k | 76k | 281k |
+| Bug reports closed as fixed | 420 | 2 | **422** |
+| Bug reports still open | 393 | 8 | 401 |
 
-26 people contributed. Of nimony's 384 fixed bug reports, 169 are from nim-lang/nimony,
-159 from nimony-bugs-llms and 56 from nimony-bugs-fuzzers.
+27 people contributed. Of nimony's 420 fixed bug reports, 178 are from nim-lang/nimony,
+177 from nimony-bugs-llms and 65 from nimony-bugs-fuzzers.
 
 How many bugs *should* there be? The classic figure (McConnell, *Code Complete*) is
-1–25 defects per 1,000 lines of delivered code. For 280,000 lines that means somewhere
-between **280** and **7,000** bugs, roughly **4,200** at an industry-typical 15 per
-thousand lines. We fixed 386 in this cycle and know of 374 more. You do the math on
+1–25 defects per 1,000 lines of delivered code. For 281,000 lines that means somewhere
+between **281** and **7,025** bugs, roughly **4,200** at an industry-typical 15 per
+thousand lines. We fixed 422 in this cycle and know of 401 more. You do the math on
 the rest; better yet, run the fuzzer and report them.
 
 
@@ -198,6 +198,6 @@ A security review (NMY-001 to NMY-018) led to these fixes:
 
 ## Bugfixes
 
-386 closed bug reports, many found by fuzzers and LLM-driven bug hunts
+422 closed bug reports, many found by fuzzers and LLM-driven bug hunts
 (planetis-m/nimony-bugs-fuzzers, planetis-m/nimony-bugs-llms). See the
 [git log](https://github.com/nim-lang/nimony/compare/v0.6.2...master) for the full list.

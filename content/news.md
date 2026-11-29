@@ -18,7 +18,7 @@ and Windows x86_64 — see [Download](download.html), browse
 The last release before 6.0.0 in December. Yes, *6*: Nimony switches to
 time-based versioning. This release focussed on accepts-invalid bugs, so the
 compiler is as picky as we can get away with. It now rejects racy `||` loops.
-386 bug reports were closed as fixed.
+422 bug reports were closed as fixed.
 
 [→ Read the article](version_0_6_4.html) · [Changelog](version_0_6_4-changelog.html)
 
