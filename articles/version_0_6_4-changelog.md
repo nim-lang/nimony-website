@@ -11,7 +11,7 @@ rationale behind the stricter compiler.
 Counted over nimony and its native backend [nativenif](https://github.com/nim-lang/nativenif),
 tests excluded.
 
-| | nimony | nativenif | total |
+| Metric | nimony | nativenif | total |
 | --- | --- | --- | --- |
 | Commits since v0.6.2 | 610 | 57 | 667 |
 | Lines added | 86,826 | 22,162 | 108,988 |
