@@ -1,6 +1,6 @@
 # Nimony v0.6.4 — Changelog
 
-**2026-11-28**
+**2026-11-29**
 
 All changes since v0.6.2. See the [release announcement](version_0_6_4.html) for the
 rationale behind the stricter compiler.

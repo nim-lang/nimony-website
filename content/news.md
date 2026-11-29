@@ -13,7 +13,7 @@ and Windows x86_64 — see [Download](download.html), browse
 
 ## Nimony v0.6.4 — the last stop before 6.0.0
 
-**2026-11-28** · *Andreas Rumpf*
+**2026-11-29** · *Andreas Rumpf*
 
 The last release before 6.0.0 in December. Yes, *6*: Nimony switches to
 time-based versioning. This release focussed on accepts-invalid bugs, so the
