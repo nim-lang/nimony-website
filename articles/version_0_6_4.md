@@ -12,7 +12,7 @@ versioning, not semver. But it is somewhat compatible with semver, the format is
 `major.minor.patch`. `major` determines the major product line and will be `6` for the
 foreseeable future.
 
-`patch` is odd for an unreleased in-development version and even for an official release.
+`patch` is odd for an unreleased in-development version and an even number for an official release.
 
 You can always use `major + minor + 2020` to determine the year of the release. So the 
 first release in 2027 will be `6.1`, as `6 + 1 + 2020 == 2027`. It is theoretically possible
