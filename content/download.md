@@ -8,6 +8,29 @@ every [tool](tools.html) in one directory. With the native backend no other tool
 .. raw:: html
 
    <div class="download-panel">
+     <p class="download-kicker">Latest release</p>
+     <p class="download-version">Nimony 0.6.4 &mdash; built from <code>v0.6.4</code> @ 0c75778f9 on 2026-11-29. <a href="version_0_6_4.html">Announcement</a> &middot; <a href="version_0_6_4-changelog.html">Changelog</a></p>
+     <div class="download-grid">
+       <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-linux_amd64.tar.xz">
+         <span class="download-os">Linux</span>
+         <span class="download-arch">x86_64 &middot; tar.xz</span>
+       </a>
+       <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-linux_arm64.tar.xz">
+         <span class="download-os">Linux</span>
+         <span class="download-arch">ARM64 &middot; tar.xz</span>
+       </a>
+       <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-macos_arm64.tar.xz">
+         <span class="download-os">macOS</span>
+         <span class="download-arch">Apple silicon &middot; tar.xz</span>
+       </a>
+       <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-windows_amd64.zip">
+         <span class="download-os">Windows</span>
+         <span class="download-arch">x86_64 &middot; zip</span>
+       </a>
+     </div>
+   </div>
+
+   <div class="download-panel">
      <p class="download-kicker">Nightly toolchain</p>
      <p class="download-version" data-nightly-version>Fresh build from nimony&rsquo;s <code>master</code>, published daily.</p>
      <div class="download-grid">
