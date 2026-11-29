@@ -2,6 +2,8 @@
 
 **2026-11-29**
 
+*AI generated content.*
+
 All changes since v0.6.2. See the [release announcement](version_0_6_4.html) for the
 rationale behind the stricter compiler.
 
