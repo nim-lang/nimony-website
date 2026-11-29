@@ -28,7 +28,8 @@ Two independent bug hunts, fuzzers and LLM agents, found 214 distinct bugs; 10 w
 found by both. Capture–recapture puts the bugs present at that point at roughly
 **1,000** (95% interval 650–1,800), probably high, since the two hunts looked in
 different places. Where both searched, the semantic checker, they had already found
-about half. We fixed 422 in this cycle.
+about half. Since then we fixed 309, which leaves about 700, plus whatever the new code
+brought.
 
 
 ## Breaking changes: the compiler is pickier
