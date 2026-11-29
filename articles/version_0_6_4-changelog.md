@@ -24,11 +24,11 @@ tests excluded.
 27 people contributed. Of nimony's 420 fixed bug reports, 178 are from nim-lang/nimony,
 177 from nimony-bugs-llms and 65 from nimony-bugs-fuzzers.
 
-How many bugs *should* there be? The classic figure (McConnell, *Code Complete*) is
-1–25 defects per 1,000 lines of delivered code. For 281,000 lines that means somewhere
-between **281** and **7,025** bugs, roughly **4,200** at an industry-typical 15 per
-thousand lines. We fixed 422 in this cycle and know of 401 more. You do the math on
-the rest; better yet, run the fuzzer and report them.
+Two independent bug hunts, fuzzers and LLM agents, found 214 distinct bugs; 10 were
+found by both. Capture–recapture puts the bugs present at that point at roughly
+**1,000** (95% interval 650–1,800), probably high, since the two hunts looked in
+different places. Where both searched, the semantic checker, they had already found
+about half. We fixed 422 in this cycle.
 
 
 ## Breaking changes: the compiler is pickier
