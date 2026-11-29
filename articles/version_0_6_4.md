@@ -65,7 +65,8 @@ main()
 This program does not compile! It is racy:
 
 ```
-Error: `||` writes `x[i]` inside a nested loop — a single `i` then spans a range of indices and adjacent chunks race; hoist the write out of the inner loop
+Error: `||` writes `x[i]` inside a nested loop — a single `i` then spans a range
+of indices and adjacent chunks race; hoist the write out of the inner loop
 ```
 
 A parallel program that compiles and does something useful is left as an exercise for the reader.
