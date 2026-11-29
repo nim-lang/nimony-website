@@ -55,7 +55,7 @@ const N = 100
 var x: array[N, int]
 
 proc main =
-  for i in 0 || N:
+  for i in 0 || N:  # || is a parallel loop from 0..<N
     for j in 0 ..< 3:
       x[i] = j
 
