@@ -1,35 +1,64 @@
 # Download Nimony
 
-Nimony ships as a **prebuilt toolchain**, rebuilt every day from the latest
-`master` of [nim-lang/nimony](https://github.com/nim-lang/nimony). Unpack it,
+Nimony ships as a **prebuilt toolchain**: a stable release, or a nightly build
+rebuilt every day from the latest `master` of [nim-lang/nimony](https://github.com/nim-lang/nimony). Unpack it,
 put `bin/` on your `PATH`, and you have the compiler, the standard library and
 every [tool](tools.html) in one directory. With the native backend no other tools (C compiler, assembler, linker) are required.
 
 .. raw:: html
 
-   <div class="download-panel">
-     <p class="download-kicker">Nightly toolchain</p>
-     <p class="download-version" data-nightly-version>Fresh build from nimony&rsquo;s <code>master</code>, published daily.</p>
-     <div class="download-grid">
-       <a class="download-btn" data-nightly="linux_amd64" href="https://github.com/nim-lang/nimony-website/releases">
-         <span class="download-os">Linux</span>
-         <span class="download-arch">x86_64 &middot; tar.xz</span>
-       </a>
-       <a class="download-btn" data-nightly="linux_arm64" href="https://github.com/nim-lang/nimony-website/releases">
-         <span class="download-os">Linux</span>
-         <span class="download-arch">ARM64 &middot; tar.xz</span>
-       </a>
-       <a class="download-btn" data-nightly="macos_arm64" href="https://github.com/nim-lang/nimony-website/releases">
-         <span class="download-os">macOS</span>
-         <span class="download-arch">Apple silicon &middot; tar.xz</span>
-       </a>
-       <a class="download-btn" data-nightly="windows_amd64" href="https://github.com/nim-lang/nimony-website/releases">
-         <span class="download-os">Windows</span>
-         <span class="download-arch">x86_64 &middot; zip</span>
-       </a>
+   <div class="download-panel" data-tabs>
+     <p class="download-kicker">Download the toolchain</p>
+     <div class="spice-tabs" role="tablist" aria-label="Release channel" hidden>
+       <button class="spice-tab" role="tab" id="dl-tab-stable" aria-controls="dl-stable" aria-selected="true">Stable release</button>
+       <button class="spice-tab" role="tab" id="dl-tab-nightly" aria-controls="dl-nightly" aria-selected="false" tabindex="-1">Nightly build</button>
      </div>
+     <section class="spice-pane" role="tabpanel" id="dl-stable" aria-labelledby="dl-tab-stable">
+       <p class="spice-title">Stable release</p>
+       <p class="download-version">Nimony 0.6.4, released 2026-11-29. <a href="version_0_6_4.html">Announcement</a> &middot; <a href="version_0_6_4-changelog.html">Changelog</a></p>
+       <div class="download-grid">
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-linux_amd64.tar.xz">
+           <span class="download-os">Linux</span>
+           <span class="download-arch">x86_64 &middot; tar.xz</span>
+         </a>
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-linux_arm64.tar.xz">
+           <span class="download-os">Linux</span>
+           <span class="download-arch">ARM64 &middot; tar.xz</span>
+         </a>
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-macos_arm64.tar.xz">
+           <span class="download-os">macOS</span>
+           <span class="download-arch">Apple silicon &middot; tar.xz</span>
+         </a>
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-windows_amd64.zip">
+           <span class="download-os">Windows</span>
+           <span class="download-arch">x86_64 &middot; zip</span>
+         </a>
+       </div>
+     </section>
+     <section class="spice-pane" role="tabpanel" id="dl-nightly" aria-labelledby="dl-tab-nightly">
+       <p class="spice-title">Nightly build</p>
+       <p class="download-version" data-nightly-version>Fresh build from nimony&rsquo;s <code>master</code>, published daily.</p>
+       <div class="download-grid">
+         <a class="download-btn" data-nightly="linux_amd64" href="https://github.com/nim-lang/nimony-website/releases">
+           <span class="download-os">Linux</span>
+           <span class="download-arch">x86_64 &middot; tar.xz</span>
+         </a>
+         <a class="download-btn" data-nightly="linux_arm64" href="https://github.com/nim-lang/nimony-website/releases">
+           <span class="download-os">Linux</span>
+           <span class="download-arch">ARM64 &middot; tar.xz</span>
+         </a>
+         <a class="download-btn" data-nightly="macos_arm64" href="https://github.com/nim-lang/nimony-website/releases">
+           <span class="download-os">macOS</span>
+           <span class="download-arch">Apple silicon &middot; tar.xz</span>
+         </a>
+         <a class="download-btn" data-nightly="windows_amd64" href="https://github.com/nim-lang/nimony-website/releases">
+           <span class="download-os">Windows</span>
+           <span class="download-arch">x86_64 &middot; zip</span>
+         </a>
+       </div>
+     </section>
      <p class="download-note">
-       Every nightly is a separate, versioned release &mdash; the download URL
+       Every build is a separate, versioned release &mdash; the download URL
        pins an exact commit, so a build you tested never changes underneath you.
        <a href="https://github.com/nim-lang/nimony-website/releases">All releases</a>
        &middot; <a href="install.html">Build from source</a>
