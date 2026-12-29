@@ -15,10 +15,10 @@ and Windows x86_64 — see [Download](download.html), browse
 
 **2026-12-29** · *planetis*
 
-The first stable release of Nimony. In the month since 0.6.4 we fixed over 600
-bugs, about 20 a day. The article tours what Nimony can do today: memory safety
-checked at compile time, passive procs for concurrency, and its own backend all
-the way down to bare metal.
+The first stable release of Nimony, with a compatibility promise: code that
+compiles with 6.0.0 keeps compiling with the releases of the 6 line. In the month
+since 0.6.4 we fixed over 600 bugs, about 20 a day. The article covers what the
+new compiler gives Nim, from incremental compilation to its own backend.
 
 [→ Read the article](version_6_0_0.html)
 

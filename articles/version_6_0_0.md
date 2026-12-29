@@ -10,67 +10,51 @@
 >
 > — Revelation 21:5
 
-Today we release Nimony v6.0.0, the first stable release of Nimony. Why 6? The [0.6.4 announcement](version_0_6_4.html) explains it.
-For those who don't know, Nimony is a new compiler for the language that will become the next major version of Nim.
+Today we release Nimony v6.0.0, the first stable release. It comes with a compatibility promise.
+Nimony is the new compiler for Nim, and the language it compiles is the next major version of Nim.
+Why 6? The [0.6.4 announcement](version_0_6_4.html) explains the numbering.
 
-Why speedrunning? In the month since 0.6.4, we fixed over 600 bugs, about 20 a day. More on how at the end.
-Over 100 of them were reported by the community, thank you!
+About the title: in the month since 0.6.4 we fixed over 600 bugs, about 20 a day. More than 100 of them were
+reported by the community, thank you! How we kept that pace is at the end.
 
-Nimony is built on over 20 years of Nim development, and it already has a user base. It is not a new experiment.
-That makes Nimony an easy pick for developers who value a memory safe, expressive and efficient language for their
-next project, with concurrency built in. And it's been optimized for embedded software development. Let me elaborate.
+## What "stable" means
 
-## Memory safe
+Code that compiles with 6.0.0 keeps compiling with the releases of the 6 line.
 
-Nimony checks memory safety at compile time, without a tracing garbage collector. Memory is freed at a known point by reference counting (ARC).
-The compiler rejects every one of these:
+We prepared for this. Every program the compiler accepts by mistake is a program somebody will depend on, and fixing the
+mistake later breaks their build. Accepting more code later breaks nobody. So [0.6.4](version_0_6_4.html)
+went after "accepts-invalid" bugs, to make the compiler as strict as possible before today.
 
-```nim
-proc total(xs: seq[int]): int =
-  for x in xs: result += x   # Error: cannot prove that result has been initialized
+Some known holes are still open. When closing one touches code that compiles today, you will get a way to move your code over.
 
-proc dup(xs: var seq[int]) =
-  for x in xs:
-    xs.add x                 # Error: 'xs' is borrowed and cannot be mutated
+The 6 line is here for the foreseeable future, with a release about every three months. The first one of 2027 will be 6.1.
 
-proc copyInto(dst: var string; src: string) = dst.add src
-var s = "abc"
-copyInto(s, s)               # Error: mutable argument aliases with immutable parameter
-```
+## The same Nim, with a new compiler
 
-Nothing is zero-initialized behind your back. A borrow checker stops you from changing a container while you iterate over it, from passing the same memory as both
-input and output, and from freeing it in one argument while another still points into it: `show(s[0], clear(s))` is rejected.
+If you write Nim, you will recognise this language, and your code needs some porting. Nimony has over 20 years of Nim development
+behind it, and it was written to give Nim what the Nim 2 compiler does not have:
 
-`ref` values are never `nil` unless the type says so, and turning on `staticContracts` makes the compiler prove that indexes are in bounds and divisors are not zero:
+- **Incremental compilation.** It was in the design from the first day. Nim 2 checks the whole program again on every build.
+  In [a 55,000-line game](https://github.com/planetis-m/moonslam) written in Nimony, changing one module and rebuilding takes 2.3 s.
+- **Generics checked where they are written.** A generic proc is type-checked at its declaration, so tools can make sense of generic code.
+- **Plugins in place of macros.** A type can carry a compiler plugin. `std/vectors` uses one to compute vector expressions in place.
+- **One concurrency system.** Nim 2 has async/await for I/O and `spawn` for threads. Nimony has one system for both,
+  and you write neither `Future[T]` nor `await` in it.
+- **Index checks proven at compile time.** Nim 2 checks every index while the program runs. Nimony proves indexes at compile time
+  and removes those checks. Once the ids and lengths in that game had range types, its bot matches used 13% less CPU time, within 1% of
+  switching the checks off.
+- **A backend of its own.** Nim 2 needs a C compiler. `nimony n` produces machine code itself, and the same game builds
+  from scratch 2.7 times faster that way.
 
-```nim
-{.feature: "staticContracts".}
-
-type
-  Node = ref object
-    val: int
-    next: nil Node          # nil only where the type says so
-
-proc second(n: Node): int =
-  let nx = n.next
-  if nx != nil: result = nx.val     # without this check: compile error
-  else: result = -1
-
-proc first(xs: seq[int]): int =
-  if xs.len > 0: result = xs[0]     # proven in bounds, so no runtime check is emitted
-  else: result = 0
-```
-
-You get safety without paying for it at runtime. A bounds check the compiler has proven is removed from the generated code, so loops still vectorize with all checks
-enabled. You don't need `-d:danger` to get fast code.
-
-The whole of `std/crypto` (SHA-2, HMAC, ChaCha20-Poly1305, X25519, ECDSA, RSA, X.509) is compiled under `staticContracts`: every index
-in it is proven, not checked.
+The result is one language for the whole job, from a network server down to an interrupt handler on a microcontroller.
+The rest of this article shows it.
 
 ## Concurrent
 
-**Passive procs:** concurrency without callbacks, futures or colored functions. You write sequential code, and waiting on
-I/O parks the task instead of blocking a thread. An echo server:
+**Passive procs:** with async/await, an async function returns a `Future[T]` instead of a `T`, every caller has to `await` it and
+become async too, and libraries end up in two versions, one sync and one async. A `.passive` proc returns its `T`, and you call it like
+any other proc, from passive code or from ordinary code. Waiting on I/O parks the task instead of blocking a thread, and the same
+tasks run on the thread pool, so async I/O and threads are one system. An echo server:
 
 ```nim
 import std/[socket, threadpool, syncio]
@@ -204,6 +188,34 @@ type
     func `y=`(v: var Self, val: T)
 ```
 
+## Proven at compile time
+
+`ref` values are never `nil` unless the type says so, and turning on `staticContracts` makes the compiler prove that indexes are in bounds and divisors are not zero:
+
+```nim
+{.feature: "staticContracts".}
+
+type
+  Node = ref object
+    val: int
+    next: nil Node          # nil only where the type says so
+
+proc second(n: Node): int =
+  let nx = n.next
+  if nx != nil: result = nx.val     # without this check: compile error
+  else: result = -1
+
+proc first(xs: seq[int]): int =
+  if xs.len > 0: result = xs[0]     # proven in bounds, so no runtime check is emitted
+  else: result = 0
+```
+
+You get safety without paying for it at runtime. A bounds check the compiler has proven is removed from the generated code, so loops still vectorize with all checks
+enabled. You don't need `-d:danger` to get fast code.
+
+The whole of `std/crypto` (SHA-2, HMAC, ChaCha20-Poly1305, X25519, ECDSA, RSA, X.509) is compiled under `staticContracts`: every index
+in it is proven, not checked.
+
 ## Efficient, down to bare metal
 
 - **Fewer temporaries.** A type can carry a compiler plugin. `std/vectors` attaches `avoidtemps`, which rewrites vector expressions to work in place:
@@ -262,15 +274,14 @@ type
 
 ---
 
-Nimony's development has been LLM-assisted for a while. The Nim compiler team is minuscule and its costs are partially covered by your donations,
-for which we are grateful. With a team this small, LLMs are what allow us to ship a more robust compiler, and I hope the increase in
-quality shows.
+Now, about those 20 bugs a day. Nimony is developed with a lot of help from LLMs.
 
-AI is excellent at completing tedious work. In the compiler that means finding bugs. It has far surpassed fuzzers,
-which we've also used: over the same period, the fuzzers reported [128 bugs](https://github.com/planetis-m/nimony-bugs-fuzzers)
-and the LLMs over [1500](https://github.com/planetis-m/nimony-bugs-llms), and much more diverse ones.
+They are best at the boring part, finding bugs. In about seven weeks our fuzzers reported
+[128 bugs](https://github.com/planetis-m/nimony-bugs-fuzzers) and the LLMs over [1500](https://github.com/planetis-m/nimony-bugs-llms),
+much more varied ones.
 
-It's also good at fixing them. Most of these bugs are a combination of language features that was never
-tested before and does not compile. AI doesn't have to come up with a design, it just needs to make it work. We still make the design decisions ourselves.
+They also fix what they find. Usually. The typical bug is a few language features that nobody had used together before,
+and the combination does not compile. There is nothing to design there. It has to compile, and a machine has the patience
+to make it. What the language looks like is still decided by people.
 
-So please help us by donating on [OpenCollective](https://opencollective.com/nim). Enjoy!
+The compiler team is tiny and partially paid by your donations. Please help us on [OpenCollective](https://opencollective.com/nim). Enjoy!
