@@ -28,7 +28,7 @@ Why 6? The [0.6.4 announcement](version_0_6_4.html) explains the numbering.
 Code that compiles with 6.0.0 keeps compiling with the releases of the 6 line.
 
 We prepared for this. Every program the compiler accepts by mistake is a program somebody will depend on, and fixing the
-mistake later breaks their build. Accepting more code later breaks nobody. So [0.6.4](version_0_6_4.html)
+mistake later breaks his build. Accepting more code later breaks nobody. So [0.6.4](version_0_6_4.html)
 went after "accepts-invalid" bugs, to make the compiler as strict as possible before today.
 
 Some known holes are still open. When closing one touches code that compiles today, you will get warnings and a migration period.
