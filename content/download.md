@@ -124,6 +124,7 @@ fetches the dependencies of a project.
 | `bin/` | `nimony` and every tool it shells out to |
 | `lib/` | the Nimony standard library |
 | `src/lib/` | NIF libraries used by macros and plugins |
+| `doc/` | the documentation as Markdown files |
 | `NIGHTLY.txt` | the exact nimony commit, date and platform of this build |
 
 Each archive is smoke-tested in CI before it is published: the packaged tree

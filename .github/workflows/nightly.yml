@@ -262,10 +262,11 @@ jobs:
           cp -a nim-src/lib/packages/docutils/. nim/lib/packages/docutils/
 
       - name: Cache host-Nim build artifacts
+        # Not `nimony/bin`: `bin/` is shipped as it is, and a restored one brings
+        # back tools that nimony has since removed (hexer, nj, vl).
         uses: actions/cache@v5
         with:
           path: |
-            nimony/bin
             ~/.cache/nim
             ~/nimcache
           key: nimony-nightly-${{ runner.os }}-${{ matrix.cpu }}-${{ needs.prepare.outputs.commit }}
@@ -296,7 +297,8 @@ jobs:
           #   src/lib/        NIF libraries used by macros/plugins (semos/macro_plugin)
           #   src/nimony/lib/, src/nimony/nif_annotations.nim, src/models/, src/nifler2/
           #                   sources user plugins compile against (`import plugins`)
-          #   doc/tags.md     read by bin/validator when checking plugin output
+          #   doc/*.md        the user documentation, without doc/internals/;
+          #                   bin/validator reads tags.md when checking plugin output
           #   vendor/mimalloc mimalloc's static.c is {.compile.}d into every user program
           stage="staging/nimony"
           mkdir -p "$stage/src/nimony" "$stage/vendor" "$stage/doc"
@@ -307,7 +309,7 @@ jobs:
           cp nimony/src/nimony/nif_annotations.nim "$stage/src/nimony/"
           cp -r nimony/src/models     "$stage/src/models"
           cp -r nimony/src/nifler2    "$stage/src/nifler2"
-          cp nimony/doc/tags.md       "$stage/doc/"
+          cp nimony/doc/*.md          "$stage/doc/"
           cp -r nimony/vendor/mimalloc "$stage/vendor/mimalloc"
           cp nimony/README.md nimony/license.txt "$stage/" 2>/dev/null || true
 
