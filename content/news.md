@@ -11,6 +11,19 @@ and Windows x86_64 — see [Download](download.html), browse
 
 ----
 
+## Nimony v6.0.0 — the first stable release
+
+**2026-12-29** · *planetis*
+
+The first stable release of Nimony. In the month since 0.6.4 we fixed over 600
+bugs, about 20 a day. The article tours what Nimony can do today: memory safety
+checked at compile time, passive procs for concurrency, and its own backend all
+the way down to bare metal.
+
+[→ Read the article](version_6_0_0.html)
+
+----
+
 ## Nimony v0.6.4 — the last stop before 6.0.0
 
 **2026-11-29** · *Andreas Rumpf*
