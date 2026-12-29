@@ -114,23 +114,6 @@ main()
 
 ## Expressive
 
-**JSON errors like compiler errors (`std/json`):** the parser never throws; a mistake becomes a node with its file, line and column.
-
-```nim
-import std/[json, syncio]
-
-var cfg = parseJson("""{
-  "name": "nimony",
-  "version": 6,
-  "tags": ["compiler", oops]
-}""", "config.json", KeepLineInfo)
-
-echo cfg.errorMsg          # config.json(4, 27) Error: expression expected
-echo cfg{"name"}.getStr    # nimony
-```
-
-The document is one flat buffer rather than a tree of heap nodes, so it takes far less memory.
-
 **Declarative CLI parsing (`std/smartcli`):** you write the help text, and the parser and a typed options object are generated from it.
 
 ```nim
