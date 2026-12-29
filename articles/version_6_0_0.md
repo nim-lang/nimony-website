@@ -45,7 +45,7 @@ Nimony is the final evolution of Nim:
 - **One concurrency system.** Nim 2 has async/await for I/O and `spawn` for threads. Nimony has one system for both,
   and you write neither `Future[T]` nor `await` in it.
 - **Index checks proven at compile time.** Nim 2 checks every index while the program runs. Nimony proves indexes at compile time
-  and removes those checks. Once the ids and lengths in a [game](https://github.com/planetis-m/moonslam) planetis developed had range types, 
+  and removes those checks. Once the ids and lengths in a [game](https://github.com/planetis-m/moonslam) that was ported had range types, 
   its bot matches used 13% less CPU time, within 1% of switching the checks off.
 - **A backend of its own.** Nim 2 needs a C compiler. `nimony n` produces machine code itself, and the same game builds
   from scratch 2.7 times faster that way.
