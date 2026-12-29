@@ -192,9 +192,9 @@ Container-style concepts (e.g. `Findable[T]`) work the same way with iterators a
 
 # Latest news
 
-**2026-11-29** Nimony **0.6.4** has been released, the last stop before 6.0.0 in December.
-The compiler got pickier: [read the announcement](version_0_6_4.html) or the
-[changelog](version_0_6_4-changelog.html).
+**2026-12-29** Nimony **6.0.0** has been released, our first stable version:
+[read the announcement](version_6_0_0.html) or the
+[changelog](version_6_0_0-changelog.html).
 
-Older entries, including [0.6.2](version0_6.html) and the [0.2 release](version0_2.html), live on the
+Older entries, including [0.6.4](version_0_6_4.html), [0.6.2](version0_6.html) and the [0.2 release](version0_2.html), live on the
 [News](news.html) page.
