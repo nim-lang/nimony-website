@@ -50,7 +50,6 @@ Nimony is the final evolution of Nim:
 - **A backend of its own.** Nim 2 needs a C compiler. `nimony n` produces machine code itself, and the same game builds
   from scratch 2.7 times faster that way.
 
-  and removes those checks. Once the ids and lengths in a [game](https://github.com/planetis-m/moonslam) that was ported had range types, 
 
 **Nimony is one language for everything, but it is not a language for everybody.** If you are a functional or OOP programmer 
 feel free to use something else, Nimony is imperative and embraces mutable state.
