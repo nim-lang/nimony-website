@@ -16,11 +16,6 @@
 > | 
 > | -- Relax, we do, in fact, read every line of code.
 
-> Ἰδοὺ καινὰ ποιῶ πάντα.
->
-> *Behold, I make all things new.*
->
-> — Revelation 21:5
 
 6.0.0 is here. This is our first stable version.
 Why 6? The [0.6.4 announcement](version_0_6_4.html) explains the numbering.
