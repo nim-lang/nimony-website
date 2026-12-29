@@ -11,21 +11,21 @@
      </div>
      <section class="spice-pane" role="tabpanel" id="dl-stable" aria-labelledby="dl-tab-stable">
        <p class="spice-title">Stable release</p>
-       <p class="download-version">Nimony 0.6.4, released 2026-11-29. <a href="version_0_6_4.html">Announcement</a> &middot; <a href="version_0_6_4-changelog.html">Changelog</a></p>
+       <p class="download-version">Nimony 6.0.0, released 2026-12-29. <a href="version_6_0_0.html">Announcement</a> &middot; <a href="version_6_0_0-changelog.html">Changelog</a></p>
        <div class="download-grid">
-         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-linux_amd64.tar.xz">
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-6.0.0-a02d1c5c4/nimony-6.0.0-a02d1c5c4-linux_amd64.tar.xz">
            <span class="download-os">Linux</span>
            <span class="download-arch">x86_64 &middot; tar.xz</span>
          </a>
-         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-linux_arm64.tar.xz">
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-6.0.0-a02d1c5c4/nimony-6.0.0-a02d1c5c4-linux_arm64.tar.xz">
            <span class="download-os">Linux</span>
            <span class="download-arch">ARM64 &middot; tar.xz</span>
          </a>
-         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-macos_arm64.tar.xz">
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-6.0.0-a02d1c5c4/nimony-6.0.0-a02d1c5c4-macos_arm64.tar.xz">
            <span class="download-os">macOS</span>
            <span class="download-arch">Apple silicon &middot; tar.xz</span>
          </a>
-         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-0.6.4-0c75778f9/nimony-0.6.4-0c75778f9-windows_amd64.zip">
+         <a class="download-btn" href="https://github.com/nim-lang/nimony-website/releases/download/nightly-6.0.0-a02d1c5c4/nimony-6.0.0-a02d1c5c4-windows_amd64.zip">
            <span class="download-os">Windows</span>
            <span class="download-arch">x86_64 &middot; zip</span>
          </a>
