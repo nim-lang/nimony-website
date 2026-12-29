@@ -11,6 +11,18 @@ and Windows x86_64 — see [Download](download.html), browse
 
 ----
 
+## Nimony 6.0.0 — the first stable version
+
+**2026-12-29** · *planetis, Andreas Rumpf*
+
+Our first stable version: code that compiles with 6.0.0 keeps compiling with the
+releases of the 6 line. The article covers what Nimony is, what it is for, its
+type-checked inline assembler, and how over 600 bugs got fixed in a month.
+
+[→ Read the article](version_6_0_0.html) · [Changelog](version_6_0_0-changelog.html)
+
+----
+
 ## Nimony v0.6.4 — the last stop before 6.0.0
 
 **2026-11-29** · *Andreas Rumpf*
