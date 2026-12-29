@@ -75,6 +75,16 @@ export PATH="$PWD/nimony/bin:$PATH"
 nimony --version
 ```
 
+On macOS, if you downloaded the archive with a browser, run this before you start
+`nimony`:
+
+```
+xattr -dr com.apple.quarantine nimony
+```
+
+The binaries are not notarized by Apple, and macOS kills them as long as they carry the
+browser's quarantine mark. A download with `curl -LO` does not have it.
+
 Windows: unzip the archive and add the extracted `nimony\bin` to your `PATH`.
 
 The archive ships a
