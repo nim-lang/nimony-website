@@ -285,6 +285,8 @@ jobs:
         run: |
           cd nimony
           nim c -r src/hastur/hastur --release build all
+          # `all` leaves out the web back end, which `nimony w` and `nimony j` need.
+          bin/hastur --release build jorogumo
 
       # ── package ─────────────────────────────────────────────────────────────
       - name: Stage redistributable package
@@ -299,9 +301,11 @@ jobs:
           #                   sources user plugins compile against (`import plugins`)
           #   doc/*.md        the user documentation, without doc/internals/;
           #                   bin/validator reads tags.md when checking plugin output
+          #   tests/ithaqua/run_wasm.js
+          #                   the Node host that `nimony w -r` runs the program with
           #   vendor/mimalloc mimalloc's static.c is {.compile.}d into every user program
           stage="staging/nimony"
-          mkdir -p "$stage/src/nimony" "$stage/vendor" "$stage/doc"
+          mkdir -p "$stage/src/nimony" "$stage/vendor" "$stage/doc" "$stage/tests/ithaqua"
           cp -r nimony/bin            "$stage/bin"
           cp -r nimony/lib            "$stage/lib"
           cp -r nimony/src/lib        "$stage/src/lib"
@@ -310,6 +314,7 @@ jobs:
           cp -r nimony/src/models     "$stage/src/models"
           cp -r nimony/src/nifler2    "$stage/src/nifler2"
           cp nimony/doc/*.md          "$stage/doc/"
+          cp nimony/tests/ithaqua/run_wasm.js "$stage/tests/ithaqua/"
           cp -r nimony/vendor/mimalloc "$stage/vendor/mimalloc"
           cp nimony/README.md nimony/license.txt "$stage/" 2>/dev/null || true
 
@@ -335,6 +340,13 @@ jobs:
           ext=""
           if [ "${{ runner.os }}" = "Windows" ]; then ext=".exe"; fi
           "staging/nimony/bin/nimony$ext" c -r hello.nim
+
+          # The web back ends; the runner images ship Node.
+          for backend in w j; do
+            out=$("staging/nimony/bin/nimony$ext" $backend -r hello.nim)
+            echo "$out"
+            echo "$out" | tr -d '\r' | grep -qx 'hello from nimony nightly' || { echo "nimony $backend smoke test failed" >&2; exit 1; }
+          done
 
           # Build the plugin Quick start from doc/plugins.md, so a plugin source
           # missing from the staged tree fails here instead of on users' machines.
