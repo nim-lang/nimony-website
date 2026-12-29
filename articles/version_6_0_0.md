@@ -34,8 +34,6 @@ The 6 line is here for the foreseeable future, with a release about every three 
 If you write Nim, you will recognise this language, and your code needs some porting. Nimony has over 20 years of Nim development
 behind it, and it was written to give Nim what the Nim 2 compiler does not have:
 
-- **Incremental compilation.** It was in the design from the first day. Nim 2 checks the whole program again on every build.
-  In [a 55,000-line game](https://github.com/planetis-m/moonslam) written in Nimony, changing one module and rebuilding takes 2.3 s.
 - **Generics checked where they are written.** A generic proc is type-checked at its declaration, so tools can make sense of generic code.
 - **Plugins in place of macros.** A type can carry a compiler plugin. `std/vectors` uses one to compute vector expressions in place.
 - **One concurrency system.** Nim 2 has async/await for I/O and `spawn` for threads. Nimony has one system for both,
@@ -47,7 +45,8 @@ behind it, and it was written to give Nim what the Nim 2 compiler does not have:
   from scratch 2.7 times faster that way.
 
 The result is one language for the whole job, from a network server down to an interrupt handler on a microcontroller.
-The rest of this article shows it.
+
+**Nimony is one language for everything, it is not a language for everybody.** If you are a functional or OOP programmer feel free to use something else.
 
 ## Concurrent
 
