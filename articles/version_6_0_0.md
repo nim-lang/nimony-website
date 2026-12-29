@@ -4,15 +4,15 @@
 
 ## Authors: planetis, Andreas Rumpf
 
->    Burned a billion tokens, and I'd burn a billion more
->    Forgot how to read the code, don't remember what it's for
->    Haven't typed a line since summer, never felt so blessed
->    These hands don't write, babe, they just click "yes"!
->
->    I'm not an engineer, I'm a machine god's girl
->    Dancing on the table with the keys to the world!
->    P(doom)'s at 90, let's live for today
->    Tomorrow's just a hallucination anyway!
+> | Burned a billion tokens, and I'd burn a billion more
+> | Forgot how to read the code, don't remember what it's for
+> | Haven't typed a line since summer, never felt so blessed
+> | These hands don't write, babe, they just click "yes"!
+> |
+> | I'm not an engineer, I'm a machine god's girl
+> | Dancing on the table with the keys to the world!
+> | P(doom)'s at 90, let's live for today
+> | Tomorrow's just a hallucination anyway!
 
 
 > Ἰδοὺ καινὰ ποιῶ πάντα.
