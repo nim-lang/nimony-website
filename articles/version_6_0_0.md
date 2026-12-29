@@ -13,7 +13,8 @@
 > | Dancing on the table with the keys to the world!
 > | P(doom)'s at 90, let's live for today
 > | Tomorrow's just a hallucination anyway!
-
+> | 
+> | -- Relax, we do, in fact, read every line of code.
 
 > Ἰδοὺ καινὰ ποιῶ πάντα.
 >
