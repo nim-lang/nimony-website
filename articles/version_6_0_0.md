@@ -262,7 +262,7 @@ type
 
 ---
 
-Nimony's development has been LLM-assisted for a while. The Nim compiler team is minuscule and its costs are covered by your donations,
+Nimony's development has been LLM-assisted for a while. The Nim compiler team is minuscule and its costs are partially covered by your donations,
 for which we are grateful. With a team this small, LLMs are what allow us to ship a more robust compiler, and I hope the increase in
 quality shows.
 
