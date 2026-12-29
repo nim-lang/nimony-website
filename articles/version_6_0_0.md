@@ -71,7 +71,7 @@ and a board layout file says where flash, SRAM, stacks and heap go. Interrupt ha
   var ticks = 0
 
   proc onTick {.interrupt: "SysTick".} =
-    atomicInc ticks   # a global used from an interrupt must go through a .sync routine
+    atomicInc ticks
   ```
 
 The compiler places the handler in the vector table. Taking parameters, returning a value, or claiming the same slot twice is a compile error.
