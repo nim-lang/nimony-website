@@ -50,6 +50,7 @@ Nimony is the final evolution of Nim:
 - **A backend of its own.** Nim 2 needs a C compiler. `nimony n` produces machine code itself, and the same game builds
   from scratch 2.7 times faster that way.
 
+The result is one language for the whole job, from a network server down to an interrupt handler on a microcontroller.
 
 **Nimony is one language for everything, but it is not a language for everybody.** If you are a functional or OOP programmer 
 feel free to use something else, Nimony is imperative and embraces mutable state.
