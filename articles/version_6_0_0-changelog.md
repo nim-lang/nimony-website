@@ -135,6 +135,7 @@ Additions:
 - `std/base64`: strict URL-safe variants. `std/crypto/hmac`: HMAC-SHA-512.
 - `std/posix`: user and group ids, `access`, `flock`, socket options, `poll`.
 - File, OS and `dynlib` procs accept a `Path`.
+- `std/paths`: `/` on tuples joins several components at once: `/(home, "src", "main.nim")`. Overload `addPath` to use other types in it.
 - Smaller tables for float parsing and formatting; faster integer parsing and formatting.
 
 
