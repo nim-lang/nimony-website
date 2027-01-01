@@ -262,6 +262,8 @@ function triggerPageNavButton(button) {
 // than string-compared.
 function markCurrentPageNav() {
     const buttons = document.querySelectorAll('.nav-controls button.nav-btn');
+    // Only articles have this link; it points at the list they belong to.
+    const articleList = document.querySelector('a.article-back');
 
     buttons.forEach(function(button) {
         const target = getPageNavTarget(button);
@@ -279,6 +281,11 @@ function markCurrentPageNav() {
         if (!current && targetUrl.pathname.endsWith('/theindex.html')) {
             const dir = targetUrl.pathname.slice(0, -'theindex.html'.length);
             current = here.startsWith(dir);
+        }
+
+        // Likewise the article list (News) for every article.
+        if (!current && articleList) {
+            current = targetUrl.pathname === articleList.pathname;
         }
 
         if (current) {

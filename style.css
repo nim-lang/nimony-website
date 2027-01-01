@@ -546,6 +546,22 @@ header.nav-controls {
     color: var(--chip-ink);
 }
 
+/* Second row of the nav on article pages: the way back to the article list. */
+.article-back {
+    display: block;
+    width: fit-content;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    text-decoration: none;
+}
+
+.article-back:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
 /* Hierarchical Navigation */
 .nav-hierarchy {
     display: none;
