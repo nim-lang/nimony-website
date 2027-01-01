@@ -11,7 +11,7 @@ and Windows x86_64 — see [Download](download.html), browse
 
 ----
 
-## Seven things to try in Nimony 6
+## [Seven things to try in Nimony 6](seven_things.html)
 
 **2027-01-01** · *planetis*
 
@@ -23,7 +23,7 @@ continue, and running out of memory without going down.
 
 ----
 
-## Nimony 6.0.0 — the first stable version
+## [Nimony 6.0.0 — the first stable version](version_6_0_0.html)
 
 **2026-12-29** · *planetis, Andreas Rumpf*
 
@@ -35,7 +35,7 @@ type-checked inline assembler, and how over 600 bugs got fixed in a month.
 
 ----
 
-## Nimony v0.6.4 — the last stop before 6.0.0
+## [Nimony v0.6.4 — the last stop before 6.0.0](version_0_6_4.html)
 
 **2026-11-29** · *Andreas Rumpf*
 
@@ -48,7 +48,7 @@ compiler is as picky as we can get away with. It now rejects racy `||` loops.
 
 ----
 
-## Nimony v0.6.2 — Nim, one year in
+## [Nimony v0.6.2 — Nim, one year in](version0_6.html)
 
 **2026-09-08** · *tokyovigilante*
 
@@ -63,7 +63,7 @@ new compiler. It covers the benefits of `.passive` procs and CPS.
 
 ----
 
-## Nimony v0.2 — early preview of Nim 3.0's compiler
+## [Nimony v0.2 — early preview of Nim 3.0's compiler](version0_2.html)
 
 **2025-11-01** · *planetis*
 

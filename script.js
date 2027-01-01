@@ -1,41 +1,52 @@
 // Theme switching functionality.
 //
-// The theme is always pinned as an explicit data-theme ("light" or "dark")
-// rather than left unset for light, so that toggling stays in step with the
-// OS preference: style.css styles a root with no data-theme as dark when the
-// OS asks for dark, and without an explicit value the first click would flip
-// the label without changing anything visible.
-function applyTheme(theme) {
-    const root = document.documentElement;
+// The mode is "auto" (follow the OS, nothing stored), "dark" or "light". The
+// page always carries the resolved theme as an explicit data-theme, which
+// style.css keys on. The inline script build.nim puts into every <head> sets it
+// before the first paint; the code here handles the button and later changes.
+const osPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function osTheme() {
+    return osPrefersDark.matches ? 'dark' : 'light';
+}
+
+function themeMode() {
+    const saved = localStorage.getItem('nimony-theme');
+    return saved === 'dark' || saved === 'light' ? saved : 'auto';
+}
+
+// auto -> the opposite of the OS theme -> the OS theme, pinned -> auto.
+// Leaving auto this way round means that the first click is always visible.
+function nextThemeMode() {
+    const mode = themeMode();
+    const opposite = osTheme() === 'dark' ? 'light' : 'dark';
+    if (mode === 'auto') return opposite;
+    return mode === opposite ? osTheme() : 'auto';
+}
+
+function applyTheme() {
+    const mode = themeMode();
     const button = document.querySelector('.theme-switcher');
 
-    root.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme',
+        mode === 'auto' ? osTheme() : mode);
 
     if (button) {
-        button.textContent = theme === 'dark' ? '🌙 Light' : '🌙 Dark';
-        button.title = theme === 'dark'
-            ? 'Switch to light theme'
-            : 'Switch to dark theme';
+        const labels = { auto: '🌗 Auto', dark: '🌙 Dark', light: '🌕 Light' };
+        button.textContent = labels[mode];
+        button.title = 'Theme: ' + mode + (mode === 'auto' ? ' (follows your system)' : '') +
+            '. Click for ' + nextThemeMode() + '.';
     }
 }
 
-function preferredTheme() {
-    const saved = localStorage.getItem('nimony-theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    return window.matchMedia &&
-           window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
-}
-
 function toggleTheme() {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark'
-        ? 'light'
-        : 'dark';
-    applyTheme(next);
-
-    // Save preference to localStorage
-    localStorage.setItem('nimony-theme', next);
+    const next = nextThemeMode();
+    if (next === 'auto') {
+        localStorage.removeItem('nimony-theme');
+    } else {
+        localStorage.setItem('nimony-theme', next);
+    }
+    applyTheme();
 }
 
 // Sidebar toggle functionality
@@ -464,8 +475,9 @@ function setupTabs() {
 
 // Load saved preferences and initialize on page load
 document.addEventListener('DOMContentLoaded', function() {
-    // Saved preference, else whatever the OS asks for
-    applyTheme(preferredTheme());
+    applyTheme();
+    // Follow the OS while the page is open, e.g. when it switches at sunset.
+    osPrefersDark.addEventListener('change', applyTheme);
 
     // Load saved sidebar preference
     const savedSidebarCollapsed = localStorage.getItem('nimony-sidebar-collapsed');
