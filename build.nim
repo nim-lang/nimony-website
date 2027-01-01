@@ -171,10 +171,18 @@ proc postProcessDagonDocs() =
     if path.endsWith(".html"):
       wrapDagonPage(path)
 
+proc buildArticle(source, dest: string) =
+  ## Articles share the plain page template, whose `<!--ARTICLE-NAV-->` is left
+  ## alone on other pages and becomes the way back to the article list here.
+  let path = "site/" & dest & ".html"
+  exec "nim md2html -o:" & path & " " & source
+  writeFile(path, readFile(path).replace("<!--ARTICLE-NAV-->",
+    "<a class=\"article-back\" href=\"news.html\">&larr; All articles</a>"))
+
 proc buildArticles =
   for file in walkFiles("articles/*.md"):
     let dest = file.splitFile.name
-    exec "nim md2html -o:site/" & dest & ".html " & file
+    buildArticle(file, dest)
   for file in walkFiles("articles/*.gif"):
     let dest = file.splitFile.name
     copyFile file, "site/" & dest & ".gif"
@@ -188,7 +196,7 @@ proc buildArticles =
     let source = dir / "post.md"
     if not fileExists(source): continue
     let dest = dir.lastPathPart
-    exec "nim md2html -o:site/" & dest & ".html " & source
+    buildArticle(source, dest)
     let imageDir = dir / "images"
     if dirExists(imageDir):
       createDir "site/images"
