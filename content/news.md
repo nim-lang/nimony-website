@@ -11,6 +11,18 @@ and Windows x86_64 — see [Download](download.html), browse
 
 ----
 
+## Seven things to try in Nimony 6
+
+**2027-01-01** · *planetis*
+
+A short tour with code to paste and run: a lexer in a `case` statement, sum types,
+compiler plugins, the borrow rule, proven index checks, procs that pause and
+continue, and running out of memory without going down.
+
+[→ Read the article](seven_things.html)
+
+----
+
 ## Nimony 6.0.0 — the first stable version
 
 **2026-12-29** · *planetis, Andreas Rumpf*
