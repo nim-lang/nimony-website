@@ -43,6 +43,15 @@ proc siteHref(prefix, page: string): string =
 
 const
   NavSentinel = "<!--SITE-NAV"
+  ThemeSentinel = "<!--SITE-THEME-->"
+    ## In every template's `<head>`, ahead of the stylesheet. Filled in with
+    ## `ThemeInit` inline: script.js runs after the page is painted, which is
+    ## too late to pick a theme without a flash.
+  ThemeInit = "<script>(function() { var t = null; " &
+    "try { t = localStorage.getItem('nimony-theme'); } catch (e) {} " &
+    "if (t !== 'dark' && t !== 'light') " &
+    "t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; " &
+    "document.documentElement.setAttribute('data-theme', t); })();</script>"
   SiteNav = [
     (label: "Home", page: "index.html", cta: false),
     (label: "Download", page: "download.html", cta: true),
@@ -78,9 +87,11 @@ proc navControls(prefix: string; kind: NavKind; indent: string): string =
     # No `Language` chip: it scrolled to `#language-guide`, the manual's own
     # first heading, which `Navigation` already lists and the `Manual` chip
     # already points at. With it the bar wrapped to a second row inside the
-    # 1120px container.
+    # 1120px container, leaving the theme switcher alone on a line of its own.
   for item in SiteNav:
     buttons.add navPageButton(indent, prefix, item.page, item.label, item.cta)
+  buttons.add navButton(indent, "nav-btn theme-switcher", "toggleTheme()",
+                        "\u{1F317} Auto")
   result = buttons.join("\n")
 
 proc injectNav(path: string) =
@@ -89,7 +100,7 @@ proc injectNav(path: string) =
 
   let prefix = relToSiteRoot(path)
   var res = newStringOfCap(html.len + 2048)
-  for line in html.splitLines:
+  for line in html.replace(ThemeSentinel, ThemeInit).splitLines:
     let pos = line.find(NavSentinel)
     if pos < 0:
       res.add line
@@ -124,6 +135,7 @@ proc wrapDagonPage(path: string) =
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nimony Manual</title>
+    <!--SITE-THEME-->
     <link rel="stylesheet" href="$1">
 </head>
 <body>

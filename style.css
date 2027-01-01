@@ -53,8 +53,42 @@ color-scheme: light;
 --clipboard-image: var(--clipboard-image-normal)
 }
 
+[data-theme="dark"] {
+color-scheme: dark;
+--primary-background: #150e12;
+--secondary-background: #1e151a;
+--third-background: #2c1f26;
+--info-background: #2f6f4f;
+--warning-background: #7d5a0e;
+--error-background: #9e3a28;
+--border: #38262e;
+--text: #f4e8e4;
+--anchor: #e9a6c4;
+--anchor-focus: #f5c8dc;
+--input-focus: #f0985a;
+--strong: #ffb070;
+--hint: #8d7580;
+
+--keyword: #ffb070;
+--identifier: #f0e2de;
+--comment: #a3878f;
+--operator: #eab9a4;
+--punctuation: #d3bcc2;
+--other: #f0e2de;
+--escapeSequence: #e9a6c4;
+--number: #f2d091;
+--literal: #f4a3a3;
+--program: #d6a2c0;
+--option: #f2d091;
+--raw-data: #f4a3a3;
+
+--clipboard-image-normal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' style='color: lightgray' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E %3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2' /%3E %3C/svg%3E");
+--clipboard-image-selected: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' style='color: lightgray' viewBox='0 0 20 20' fill='currentColor'%3E %3Cpath d='M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z' /%3E %3Cpath d='M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z' /%3E %3C/svg%3E");
+--clipboard-image: var(--clipboard-image-normal);
+}
+
 @media (prefers-color-scheme: dark) {
-:root {
+[data-theme="auto"], :root:not([data-theme]) {
     color-scheme: dark;
     --primary-background: #150e12;
     --secondary-background: #1e151a;
@@ -199,10 +233,38 @@ color: var(--other); }
 }
 
 /* Dark theme: the bottom of the photograph — plum-black silhouettes with the
-   amber horizon kept as the accent. Follows the OS setting, with no
-   switch and no script involved, so the first paint is already right. */
+   amber horizon kept as the accent. */
+[data-theme="dark"] {
+    --bg-primary: #150e12;
+    --bg-secondary: #1e151a;
+    --third-background: #2c1f26;
+    --text-primary: #f4e8e4;
+    --text-secondary: #e9a6c4;
+    --text-muted: #b7a0a8;
+    --border-color: #38262e;
+    --code-bg: #1a1216;
+    --code-border: #3d2a33;
+    --accent-color: #f0985a;
+    --accent-2: #e9a6c4;
+    --accent-soft: #f78d46;
+    --link-hover: #f5c8dc;
+    --string-color: #f4a3a3;
+    --keyword-color: #ffb070;
+    --comment-color: #a3878f;
+    --rule: linear-gradient(90deg, #f78d46, #f0985a 38%, #e9a6c4 72%, #b98aa8);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 10px 34px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.62);
+    --scrim: 0.55;
+    --radius: 12px;
+    --radius-sm: 7px;
+}
+
+/* Same palette when the OS asks for dark and no explicit choice was stored.
+   An inline script in <head> pins an explicit data-theme before the first
+   paint; this covers the no-JS case. */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
         --bg-primary: #150e12;
         --bg-secondary: #1e151a;
         --third-background: #2c1f26;
@@ -331,10 +393,8 @@ header:not(.nav-controls) h1 {
     text-shadow: 0 1px 0 color-mix(in srgb, var(--bg-secondary) 70%, transparent);
 }
 
-@media (prefers-color-scheme: dark) {
-    header:not(.nav-controls) h1 {
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
-    }
+[data-theme="dark"] header:not(.nav-controls) h1 {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
 h1 {
@@ -347,10 +407,8 @@ h1 {
     text-shadow: none;
 }
 
-@media (prefers-color-scheme: dark) {
-    h1 {
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    }
+[data-theme="dark"] h1 {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 /* The tagline is set as a plain sentence, not tracked-out capitals. */
@@ -369,8 +427,14 @@ header:not(.nav-controls) .subtitle {
     color: #4a343c;
 }
 
+[data-theme="dark"] header:not(.nav-controls) .subtitle {
+    color: #f0e0e4;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* No-JS: the palette goes dark without a data-theme, so this has to as well. */
 @media (prefers-color-scheme: dark) {
-    header:not(.nav-controls) .subtitle {
+    :root:not([data-theme]) header:not(.nav-controls) .subtitle {
         color: #f0e0e4;
         text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
     }
@@ -608,7 +672,8 @@ header.nav-controls {
 }
 
 /* The sheen sweep — hover only, so nothing moves while you are reading. */
-.nav-btn::after {
+.nav-btn::after,
+.theme-switcher::after {
     content: "";
     position: absolute;
     top: 0;
@@ -626,7 +691,8 @@ header.nav-controls {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .nav-btn:hover::after {
+    .nav-btn:hover::after,
+    .theme-switcher:hover::after {
         animation: gold-nugget-glint 0.75s ease-out;
     }
 }
@@ -642,7 +708,8 @@ header.nav-controls {
 }
 
 .nav-btn:focus-visible,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+.theme-switcher:focus-visible {
     outline: 2px solid var(--accent-2);
     outline-offset: 2px;
 }
@@ -1066,6 +1133,13 @@ footer.page-nav::before {
     overflow: hidden;
 }
 
+/* Theme switcher — same chip as .nav-btn (it *is* a .nav-btn); the only
+   extra job is `margin-left: auto`, which pushes it to the right end of the
+   flex bar. Everything else is inherited, so the two never drift apart. */
+.theme-switcher {
+    margin-left: auto;
+}
+
 /* Hierarchical section list — used by the manual nav (and previously by
    the right-sidebar file-overview). Chip-style entries replace the default
    browser indentation, which would otherwise cumulate ~40px per nested
@@ -1189,7 +1263,7 @@ footer.page-nav::before {
     }
 }
 
-/* One-shot sheen sweep, played on hover by .nav-btn. */
+/* One-shot sheen sweep, played on hover by .nav-btn / .theme-switcher. */
 @keyframes gold-nugget-glint {
     from {
         opacity: 0.8;
