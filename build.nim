@@ -78,11 +78,9 @@ proc navControls(prefix: string; kind: NavKind; indent: string): string =
     # No `Language` chip: it scrolled to `#language-guide`, the manual's own
     # first heading, which `Navigation` already lists and the `Manual` chip
     # already points at. With it the bar wrapped to a second row inside the
-    # 1120px container, leaving the theme switcher alone on a line of its own.
+    # 1120px container.
   for item in SiteNav:
     buttons.add navPageButton(indent, prefix, item.page, item.label, item.cta)
-  buttons.add navButton(indent, "nav-btn theme-switcher", "toggleTheme()",
-                        "\u{1F319} Dark")
   result = buttons.join("\n")
 
 proc injectNav(path: string) =
