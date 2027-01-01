@@ -1327,6 +1327,23 @@ a.reference.external::after {
     text-decoration: none;
 }
 
+/* A headline that is a link, as on the news page: it keeps the heading's look
+   and is clickable over the full line, not only over the glyphs. */
+main h2 > a.reference {
+    display: block;
+    color: inherit;
+    text-decoration-color: transparent;
+}
+
+main h2 > a.reference:hover {
+    color: var(--link-hover);
+    text-decoration-color: currentColor;
+}
+
+main h2 > a.reference.external::after {
+    content: none;
+}
+
 /* --- Option lists (md2html) ---------------------------------------------- */
 .option-list {
     margin: 20px 0;
